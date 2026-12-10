@@ -196,6 +196,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 .bcard .bimg{position:relative;overflow:hidden}
 .bcard .bimg img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .5s ease}
 .bcard:hover .bimg img{transform:scale(1.05)}
+.scard.bcard .bimg img{aspect-ratio:16/10}
 .bcard .more{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(5,5,7,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.2);font-size:12px;font-weight:700;letter-spacing:.1em}
 .bcard:hover .more{border-color:transparent;background:linear-gradient(90deg,#22D3EE,#8B5CF6,#E040FB);color:#0A0A12}
 .gal{position:fixed;inset:0;z-index:110;display:none;flex-direction:column;background:rgba(3,3,6,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
@@ -299,7 +300,7 @@ footer{border-top:1px solid rgba(255,255,255,.06)}
 <button class="arrow gb" type="button" data-next aria-label="Próximo site"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
 </div>
 <div class="vp"><div class="track">
-<figure class="card fcard scard"><img src="assets/site-dcassina.webp" alt="Site da DCASSINA exibido em um monitor" loading="lazy" width="1200" height="896"><figcaption><b>DCASSINA</b><span>Site institucional &amp; portfólio</span></figcaption></figure>
+<span id="site-slot" hidden></span>
 <figure class="card fcard scard"><div class="ph"><span>PRINT DO SITE</span></div><figcaption><b>[Nome do cliente]</b><span>Landing page / site institucional</span></figcaption></figure>
 <figure class="card fcard scard"><div class="ph"><span>PRINT DO SITE</span></div><figcaption><b>[Nome do cliente]</b><span>Landing page / site institucional</span></figcaption></figure>
 <figure class="card fcard scard"><div class="ph"><span>PRINT DO SITE</span></div><figcaption><b>[Nome do cliente]</b><span>Landing page / site institucional</span></figcaption></figure>
@@ -390,6 +391,17 @@ var VIDEOS = [
   { tag: "AVATAR COM IA",     title: "Avatar com Lip Sync",      sub: "Infoproduto · América Latina", url: "https://www.youtube.com/shorts/93hCtLYJ7l8" }
 ];
 /* MARCAS: logo = imagem do card; imagens = galeria que abre ao clicar */
+/* SITES: capa = imagem do card; imagens = galeria que abre ao clicar */
+var SITES = [
+  { nome: "Reserva Pioneira", seg: "Loteamento rural na Serra Gaúcha", capa: "assets/reserva-capa.webp", imagens: [
+    { src: "assets/reserva-1.webp", legenda: "Página inicial no computador" },
+    { src: "assets/reserva-2.webp", legenda: "Seção “O refúgio e o legado”" },
+    { src: "assets/reserva-3.webp", legenda: "Versão para celular" }
+  ]},
+  { nome: "DCASSINA", seg: "Site institucional & portfólio", capa: "assets/site-dcassina.webp", imagens: [
+    { src: "assets/site-dcassina.webp", legenda: "Site institucional" }
+  ]}
+];
 var MARCAS = [
   { nome: "Juventude", seg: "Uniformes esportivos 2007/08", logo: "assets/ju-capa-v2.webp", imagens: [
     { src: "assets/ju-uniforme1.webp", legenda: "Uniforme 1 — temporada 2007/08, em parceria com a Penalty" },
@@ -450,6 +462,14 @@ var MARCAS = [
     slot.parentNode.insertBefore(b,slot);
   });
   slot.remove();
+  var sslot=document.getElementById("site-slot");
+  SITES.forEach(function(m,i){
+    var b=document.createElement("button"); b.type="button"; b.className="card fcard scard bcard"; b.dataset.s=i;
+    b.setAttribute("aria-label","Ver projeto: "+m.nome);
+    b.innerHTML='<span class="bimg"><img src="'+m.capa+'" alt="" loading="lazy"><span class="more">VER PROJETO · '+m.imagens.length+' '+(m.imagens.length===1?'IMAGEM':'IMAGENS')+'</span></span><span class="fcap"><b>'+esc(m.nome)+'</b><span>'+esc(m.seg)+'</span></span>';
+    sslot.parentNode.insertBefore(b,sslot);
+  });
+  sslot.remove();
 
   // carousels
   document.querySelectorAll("[data-carousel]").forEach(function(c){
@@ -500,6 +520,7 @@ var MARCAS = [
     gal.classList.add("open"); document.body.style.overflow="hidden"; gshow(0); gal.querySelector(".pclose").focus(); }
   function gclose(){ gal.classList.remove("open"); document.body.style.overflow=""; if(glast) glast.focus(); }
   document.getElementById("marcas").addEventListener("click",function(e){ var b=e.target.closest(".bcard"); if(b) gopen(MARCAS[+b.dataset.m]); });
+  document.getElementById("sites").addEventListener("click",function(e){ var b=e.target.closest(".bcard"); if(b) gopen(SITES[+b.dataset.s]); });
   gal.querySelector(".pclose").onclick=gclose;
   gal.querySelector(".gnav.p").onclick=function(){ gshow(gi-1); };
   gal.querySelector(".gnav.n").onclick=function(){ gshow(gi+1); };
